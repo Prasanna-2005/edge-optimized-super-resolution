@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPAN-Mobile+ | Edge Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-glow"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1>SPAN<span>-Mobile+</span></h1>
+                <p> Edge Super-Resolution</p>
+            </div>
+            <div class="stats-glass">
+                <div class="stat-item">
+                    <span class="stat-label">Model</span>
+                    <span class="stat-value">Our Model</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Parameters</span>
+                    <span class="stat-value">144k</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Constraint</span>
+                    <span class="stat-value">Secure</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="upload-section">
+                <div id="drop-zone" class="glass-card upload-card">
+                    <div class="upload-icon">↑</div>
+                    <h3>Drop Low-Res Image</h3>
+                    <p>Standard PNG/JPG/WebP supported</p>
+                    <input type="file" id="file-input" hidden accept="image/*">
+                </div>
+            </section>
+
+            <section id="results-section" class="results-grid" style="display: none;">
+                <div class="glass-card result-card">
+                    <h3>Original (LR)</h3>
+                    <div class="image-wrapper">
+                        <img id="img-original" src="" alt="Original">
+                    </div>
+                    <div class="image-info" id="info-original">--</div>
+                </div>
+
+                <div class="glass-card result-card highlight">
+                    <h3>Our V9 Model (SR)</h3>
+                    <div class="image-wrapper">
+                        <img id="img-ours" src="" alt="SR Result">
+                    </div>
+                    <div class="image-info" id="info-ours">--</div>
+                </div>
+
+                <div class="glass-card result-card">
+                    <h3>Bicubic Baseline</h3>
+                    <div class="image-wrapper">
+                        <img id="img-bicubic" src="" alt="Bicubic Result">
+                    </div>
+                    <div class="image-info" id="info-bicubic">--</div>
+                </div>
+            </section>
+
+            <!-- Side-by-side comparison strip -->
+            <section id="comparison-section" class="comparison-strip" style="display: none;">
+                <h2 class="comparison-title">Side-by-Side Comparison</h2>
+                <div class="comparison-grid">
+                    <div class="comp-cell">
+                        <span class="comp-label">Original (LR)</span>
+                        <img id="comp-original" src="" alt="LR">
+                    </div>
+                    <div class="comp-cell">
+                        <span class="comp-label">Bicubic</span>
+                        <img id="comp-bicubic" src="" alt="Bicubic">
+                    </div>
+                    <div class="comp-cell highlight-cell">
+                        <span class="comp-label">Ours (SR)</span>
+                        <img id="comp-ours" src="" alt="SR">
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div id="loader" class="loader-overlay" style="display: none;">
+            <div class="spinner"></div>
+            <p>Upscaling Pixels...</p>
+        </div>
+    </div>
+
+    <script src="/static/script.js?v=3"></script>
+</body>
+
+</html>

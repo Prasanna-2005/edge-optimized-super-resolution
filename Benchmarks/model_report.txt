@@ -1,0 +1,25 @@
+============================================================
+           SPAN-Mobile+ ARCHITECTURE FINAL REPORT
+============================================================
+
+1. ARCHITECTURE SUMMARY
+-----------------------
+Model Name         : SPAN-Mobile+ (v9)
+Parameters         : 144,270 (144.3 K)
+Feature Channels   : 26
+
+2. EFFICIENCY BENCHMARKS (256x256 Input)
+----------------------------------------
+Hardware Device    : NVIDIA Tesla T4 GPU
+Inference Latency  : 13.77 ms
+Total FLOPs        : 17.109 G
+
+3. QUALITY METRICS (PSNR / SSIM)
+--------------------------------
+Dataset     | PSNR (dB) | SSIM
+------------|-----------|----------
+Set5        | 27.10     | 0.8122
+Set14       | 23.92     | 0.6733
+BSD100      | 24.21     | 0.6238
+------------|-----------|----------
+Average     | 25.08     | 0.7031
